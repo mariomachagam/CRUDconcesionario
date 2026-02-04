@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle</title>
+    <style>
+        /* Estilo general */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+
+        /* Contenido principal */
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 15px;
+        }
+
+        p {
+            margin: 5px 0;
+        }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .resultado {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        /* Mensaje de error */
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Botón volver */
+        a.volver {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        a.volver:hover {
+            background-color: #f39c12;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Resultado de la búsqueda</h1>
+</header>
+
+<main>
+    <!-- Si se encuentra un propietario -->
+    <div th:if="${propietario != null}" class="resultado">
+        <h2>Propietario</h2>
+        <p><strong>ID:</strong> <span th:text="${propietario.id}"></span></p>
+        <p><strong>Nombre:</strong> <span th:text="${propietario.nombre}"></span></p>
+        <p><strong>DNI:</strong> <span th:text="${propietario.dni}"></span></p>
+
+        <h3>Vehículos del propietario:</h3>
+        <ul>
+            <li th:each="v : ${propietario.vehiculos}" th:text="${v.matricula + ' - ' + v.marca + ' ' + v.modelo}"></li>
+        </ul>
+    </div>
+
+    <!-- Si se encuentra un vehículo -->
+    <div th:if="${vehiculo != null}" class="resultado">
+        <h2>Vehículo</h2>
+        <p><strong>ID:</strong> <span th:text="${vehiculo.id}"></span></p>
+        <p><strong>Matrícula:</strong> <span th:text="${vehiculo.matricula}"></span></p>
+        <p><strong>Marca:</strong> <span th:text="${vehiculo.marca}"></span></p>
+        <p><strong>Modelo:</strong> <span th:text="${vehiculo.modelo}"></span></p>
+
+        <h3>Propietario:</h3>
+        <p th:text="${vehiculo.propietario.nombre + ' (' + vehiculo.propietario.dni + ')'}"></p>
+    </div>
+
+    <!-- Mensaje si no se encuentra nada -->
+    <div th:if="${propietario == null and vehiculo == null}" class="resultado error">
+        <p>No se ha encontrado ningún resultado.</p>
+    </div>
+
+    <a th:href="@{/}" class="volver">⬅ Volver</a>
+</main>
+</body>
+</html>
