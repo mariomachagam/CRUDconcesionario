@@ -14,7 +14,7 @@ Aplicación web CRUD para la gestión de un concesionario. Trabaja con las entid
 Requisitos: JDK 21, Maven (o el wrapper `./mvnw` incluido) y un servidor MySQL en marcha.
 
 1. Crea en MySQL la base de datos que vayas a usar.
-2. Revisa `src/main/resources/application.properties` y ajusta la URL de conexión, el usuario y la contraseña a tu entorno local. No publiques credenciales reales en el repositorio.
+2. Define `DB_USERNAME` y `DB_PASSWORD` con las credenciales de tu MySQL local.
 3. Desde la raíz del proyecto, ejecuta:
 
 ```bash
