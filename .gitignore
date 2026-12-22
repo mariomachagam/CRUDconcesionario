@@ -31,3 +31,18 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Archivos generados y locales ###
+*.class
+*.log
+.DS_Store
+*.db
+*.sqlite
+*.sqlite3
+
+
+
+
+
+
+
